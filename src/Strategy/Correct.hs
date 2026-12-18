@@ -8,6 +8,7 @@ module Strategy.Correct where
 import Etna.Lib
 import GHC.Generics (Generic)
 import Impl
+import Seed (qcSeeded)
 import Spec
 import Test.QuickCheck hiding (Result)
 
@@ -60,7 +61,7 @@ genExactExpr ctx t = sized $ \n -> go n ctx t
         vars = filter (\i -> ctx !! i == t) [0 .. (length ctx - 1)]
 
 $( mkStrategies
-     [|qcRunArb qcDefaults Naive|]
+     [|qcRunArb (qcSeeded qcDefaults) Naive|]
      [ 'prop_SinglePreserve,
        'prop_MultiPreserve
      ]

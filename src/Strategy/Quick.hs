@@ -9,6 +9,7 @@ import Data.Maybe
 import GHC.Generics
 import Generic.Random
 import Impl
+import Seed (qcSeeded)
 import Spec
 import Test.QuickCheck hiding (Result)
 
@@ -49,7 +50,7 @@ instance Arbitrary Expr where
   shrink = genericShrink
 
 $( mkStrategies
-     [|qcRunArb qcDefaults Naive|]
+     [|qcRunArb (qcSeeded qcDefaults) Naive|]
      [ 'prop_SinglePreserve,
        'prop_MultiPreserve
      ]
